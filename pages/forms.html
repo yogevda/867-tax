@@ -39,8 +39,8 @@ html{-webkit-text-size-adjust:100%}
 <section aria-labelledby="details-title" style="margin-bottom: 56px">
 <h2 id="details-title" style="margin: 0 0 20px; font-size: 24px; font-weight: 700">1. פרטי הלקוח</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="r-name" style="font-size: 15px; font-weight: 700">שם הלקוח או התאגיד</label><input id="r-name" type="text" autocomplete="name" value="" style="min-height: 48px; padding: 0 14px; border: 1px solid #9FB3C8; border-radius: 10px; background: #FFFFFF; font-size: 17px; color: #0F1F33"></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="r-id" style="font-size: 15px; font-weight: 700">מספר זהות או ח״פ</label><input id="r-id" type="text" inputmode="numeric" maxlength="9" value="" style="min-height: 48px; padding: 0 14px; border: 1px solid #9FB3C8; border-radius: 10px; background: #FFFFFF; font-size: 17px; color: #0F1F33"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="r-name" style="font-size: 15px; font-weight: 700">שם הלקוח</label><input id="r-name" type="text" autocomplete="name" value="" style="min-height: 48px; padding: 0 14px; border: 1px solid #9FB3C8; border-radius: 10px; background: #FFFFFF; font-size: 17px; color: #0F1F33"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="r-id" style="font-size: 15px; font-weight: 700">מספר זהות</label><input id="r-id" type="text" inputmode="numeric" maxlength="9" value="" style="min-height: 48px; padding: 0 14px; border: 1px solid #9FB3C8; border-radius: 10px; background: #FFFFFF; font-size: 17px; color: #0F1F33"></div>
 <div style="display: flex; flex-direction: column; gap: 6px; grid-column: 1 / -1"><label for="r-address" style="font-size: 15px; font-weight: 700">כתובת</label><input id="r-address" type="text" autocomplete="street-address" value="" style="min-height: 48px; padding: 0 14px; border: 1px solid #9FB3C8; border-radius: 10px; background: #FFFFFF; font-size: 17px; color: #0F1F33"></div>
 <fieldset style="margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; gap: 6px"><legend style="padding: 0; margin: 0 0 6px; font-size: 15px; font-weight: 700">טלפון</legend><div dir="ltr" style="display: flex; gap: 8px"><label for="r-prefix" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">קידומת</label><select id="r-prefix" style="flex: none; width: 104px; min-height: 48px; padding: 0 14px; border: 1px solid #9FB3C8; border-radius: 10px; background: #FFFFFF; font-size: 17px; color: #0F1F33; font-family: Arial, sans-serif"><option value="" selected="">קידומת</option><option value="050">050</option><option value="051">051</option><option value="052">052</option><option value="053">053</option><option value="054">054</option><option value="055">055</option><option value="058">058</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="08">08</option><option value="09">09</option><option value="072">072</option><option value="073">073</option><option value="074">074</option><option value="076">076</option><option value="077">077</option><option value="079">079</option></select><label for="r-phone" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">מספר טלפון בלי קידומת</label><input id="r-phone" type="tel" inputmode="numeric" maxlength="7" autocomplete="tel-local" placeholder="1234567" value="" style="flex: 1 1 auto; min-width: 0; min-height: 48px; padding: 0 14px; border: 1px solid #9FB3C8; border-radius: 10px; background: #FFFFFF; font-size: 17px; color: #0F1F33"></div></fieldset>
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="r-email" style="font-size: 15px; font-weight: 700">אימייל</label><input id="r-email" type="email" dir="ltr" autocomplete="email" aria-describedby="email-err" value="" style="min-height: 48px; padding: 0 14px; border: 1px solid #9FB3C8; border-radius: 10px; background: #FFFFFF; font-size: 17px; color: #0F1F33">
@@ -241,7 +241,7 @@ html{-webkit-text-size-adjust:100%}
 </fieldset>
 </div>
 
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="r-notes" style="font-size: 15px; font-weight: 700">הערות, מגבלות או העדפות שחשוב שאדע (לא חובה)</label><textarea id="r-notes" rows="4" value="" style="padding: 12px 14px; border: 1px solid #9FB3C8; border-radius: 10px; background: #FFFFFF; font-size: 17px; color: #0F1F33; font-family: Arial, sans-serif; resize: vertical"></textarea></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="r-notes" style="font-size: 15px; font-weight: 700">הערות, מגבלות או העדפות שחשוב שאדע</label><textarea id="r-notes" rows="4" value="" style="padding: 12px 14px; border: 1px solid #9FB3C8; border-radius: 10px; background: #FFFFFF; font-size: 17px; color: #0F1F33; font-family: Arial, sans-serif; resize: vertical"></textarea></div>
 </section>
 
 <section aria-labelledby="level-title" style="margin-bottom: 56px">
@@ -326,8 +326,8 @@ html{-webkit-text-size-adjust:100%}
 <section aria-labelledby="details-title" style="margin-bottom: 56px">
 <h2 id="details-title" style="margin: 0 0 20px; font-size: 24px; font-weight: 700">1. פרטי הלקוח</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="r-name" style="font-size: 15px; font-weight: 700">שם הלקוח או התאגיד</label><input id="r-name" type="text" autocomplete="name" value="{{ f.name }}" onChange="{{ set.name }}" style="min-height: 48px; padding: 0 14px; border: 1px solid #9FB3C8; border-radius: 10px; background: #FFFFFF; font-size: 17px; color: #0F1F33"></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="r-id" style="font-size: 15px; font-weight: 700">מספר זהות או ח״פ</label><input id="r-id" type="text" inputmode="numeric" maxlength="9" value="{{ f.idNum }}" onChange="{{ set.idNum }}" style="min-height: 48px; padding: 0 14px; border: 1px solid #9FB3C8; border-radius: 10px; background: #FFFFFF; font-size: 17px; color: #0F1F33"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="r-name" style="font-size: 15px; font-weight: 700">שם הלקוח</label><input id="r-name" type="text" autocomplete="name" value="{{ f.name }}" onChange="{{ set.name }}" style="min-height: 48px; padding: 0 14px; border: 1px solid #9FB3C8; border-radius: 10px; background: #FFFFFF; font-size: 17px; color: #0F1F33"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="r-id" style="font-size: 15px; font-weight: 700">מספר זהות</label><input id="r-id" type="text" inputmode="numeric" maxlength="9" value="{{ f.idNum }}" onChange="{{ set.idNum }}" style="min-height: 48px; padding: 0 14px; border: 1px solid #9FB3C8; border-radius: 10px; background: #FFFFFF; font-size: 17px; color: #0F1F33"></div>
 <div style="display: flex; flex-direction: column; gap: 6px; grid-column: 1 / -1"><label for="r-address" style="font-size: 15px; font-weight: 700">כתובת</label><input id="r-address" type="text" autocomplete="street-address" value="{{ f.address }}" onChange="{{ set.address }}" style="min-height: 48px; padding: 0 14px; border: 1px solid #9FB3C8; border-radius: 10px; background: #FFFFFF; font-size: 17px; color: #0F1F33"></div>
 <fieldset style="margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; gap: 6px"><legend style="padding: 0; margin: 0 0 6px; font-size: 15px; font-weight: 700">טלפון</legend><div dir="ltr" style="display: flex; gap: 8px"><label for="r-prefix" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">קידומת</label><select id="r-prefix" value="{{ f.prefix }}" onChange="{{ set.prefix }}" style="flex: none; width: 104px; min-height: 48px; padding: 0 14px; border: 1px solid #9FB3C8; border-radius: 10px; background: #FFFFFF; font-size: 17px; color: #0F1F33; font-family: Arial, sans-serif"><option value="">קידומת</option><option value="050">050</option><option value="051">051</option><option value="052">052</option><option value="053">053</option><option value="054">054</option><option value="055">055</option><option value="058">058</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="08">08</option><option value="09">09</option><option value="072">072</option><option value="073">073</option><option value="074">074</option><option value="076">076</option><option value="077">077</option><option value="079">079</option></select><label for="r-phone" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">מספר טלפון בלי קידומת</label><input id="r-phone" type="tel" inputmode="numeric" maxlength="7" autocomplete="tel-local" placeholder="1234567" value="{{ f.phoneNum }}" onChange="{{ set.phoneNum }}" style="flex: 1 1 auto; min-width: 0; min-height: 48px; padding: 0 14px; border: 1px solid #9FB3C8; border-radius: 10px; background: #FFFFFF; font-size: 17px; color: #0F1F33"></div></fieldset>
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="r-email" style="font-size: 15px; font-weight: 700">אימייל</label><input id="r-email" type="email" dir="ltr" autocomplete="email" aria-describedby="email-err" value="{{ f.email }}" onChange="{{ set.email }}" style="min-height: 48px; padding: 0 14px; border: 1px solid #9FB3C8; border-radius: 10px; background: #FFFFFF; font-size: 17px; color: #0F1F33">
@@ -339,6 +339,11 @@ html{-webkit-text-size-adjust:100%}
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="r-marital" style="font-size: 15px; font-weight: 700">מצב משפחתי (לא חובה)</label><select id="r-marital" value="{{ f.marital }}" onChange="{{ set.marital }}" style="min-height: 48px; padding: 0 14px; border: 1px solid #9FB3C8; border-radius: 10px; background: #FFFFFF; font-size: 17px; color: #0F1F33"><option value="">בחר</option><option value="רווק/ה">רווק/ה</option><option value="נשוי/אה">נשוי/אה</option><option value="ידוע/ה בציבור">ידוע/ה בציבור</option><option value="גרוש/ה">גרוש/ה</option><option value="אלמן/ה">אלמן/ה</option></select></div>
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="r-kids" style="font-size: 15px; font-weight: 700">מספר ילדים (לא חובה)</label><input id="r-kids" type="text" inputmode="numeric" maxlength="2" value="{{ f.kids }}" onChange="{{ set.kids }}" style="min-height: 48px; padding: 0 14px; border: 1px solid #9FB3C8; border-radius: 10px; background: #FFFFFF; font-size: 17px; color: #0F1F33"></div>
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="r-amount" style="font-size: 15px; font-weight: 700">סכום מיועד להשקעה בש״ח (לא חובה)</label><input id="r-amount" type="text" inputmode="numeric" dir="ltr" value="{{ f.amount }}" onChange="{{ set.amount }}" style="min-height: 48px; padding: 0 14px; border: 1px solid #9FB3C8; border-radius: 10px; background: #FFFFFF; font-size: 17px; color: #0F1F33"></div>
+<fieldset style="margin: 0; padding: 0; border: 0; min-width: 0; grid-column: 1 / -1"><legend style="padding: 0; margin: 0 0 10px; font-size: 15px; font-weight: 700">עבור מי הייעוץ?</legend><div style="display: flex; flex-direction: column; gap: 10px"><button type="button" aria-pressed="{{ forSelf.pressed }}" onClick="{{ forSelf.pick }}" style="{{ forSelf.style }}">הייעוץ הוא עבורי</button><button type="button" aria-pressed="{{ forOrg.pressed }}" onClick="{{ forOrg.pick }}" style="{{ forOrg.style }}">הייעוץ הוא עבור חברה, תאגיד או יישוב אותו אני מייצג</button></div>
+<sc-if value="{{ isOrg }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 12px"><label for="r-org" style="font-size: 15px; font-weight: 700">שם החברה או היישוב</label><input id="r-org" type="text" autocomplete="organization" value="{{ f.org }}" onChange="{{ set.org }}" style="min-height: 48px; padding: 0 14px; border: 1px solid #9FB3C8; border-radius: 10px; background: #FFFFFF; font-size: 17px; color: #0F1F33"></div>
+</sc-if>
+</fieldset>
 </div>
 </section>
 
@@ -380,7 +385,7 @@ html{-webkit-text-size-adjust:100%}
 </fieldset>
 </div>
 </sc-for>
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="r-notes" style="font-size: 15px; font-weight: 700">הערות, מגבלות או העדפות שחשוב שאדע (לא חובה)</label><textarea id="r-notes" rows="4" value="{{ f.notes }}" onChange="{{ set.notes }}" style="padding: 12px 14px; border: 1px solid #9FB3C8; border-radius: 10px; background: #FFFFFF; font-size: 17px; color: #0F1F33; font-family: Arial, sans-serif; resize: vertical"></textarea></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="r-notes" style="font-size: 15px; font-weight: 700">הערות, מגבלות או העדפות שחשוב שאדע</label><textarea id="r-notes" rows="4" value="{{ f.notes }}" onChange="{{ set.notes }}" style="padding: 12px 14px; border: 1px solid #9FB3C8; border-radius: 10px; background: #FFFFFF; font-size: 17px; color: #0F1F33; font-family: Arial, sans-serif; resize: vertical"></textarea></div>
 </section>
 
 <section aria-labelledby="level-title" style="margin-bottom: 56px">
@@ -522,8 +527,8 @@ html{-webkit-text-size-adjust:100%}
 <h3 style="margin: 0 0 12px; font-size: 17px; font-weight: 700; padding-bottom: 6px; border-bottom: 1px solid #C9D7E6">פרטי הלקוח</h3>
 <dl style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 24px; margin: 0 0 28px">
 <div><dt style="font-size: 13px; color: #3F4A55">תאריך מילוי הטופס</dt><dd style="margin: 0; font-weight: 700">{{ signedDate }}</dd></div>
-<div><dt style="font-size: 13px; color: #3F4A55">שם הלקוח או התאגיד</dt><dd style="margin: 0; font-weight: 700">{{ f.name }}</dd></div>
-<div><dt style="font-size: 13px; color: #3F4A55">מספר זהות או ח״פ</dt><dd style="margin: 0; font-weight: 700">{{ f.idNum }}</dd></div>
+<div><dt style="font-size: 13px; color: #3F4A55">שם הלקוח</dt><dd style="margin: 0; font-weight: 700">{{ f.name }}</dd></div>
+<div><dt style="font-size: 13px; color: #3F4A55">מספר זהות</dt><dd style="margin: 0; font-weight: 700">{{ f.idNum }}</dd></div>
 <div><dt style="font-size: 13px; color: #3F4A55">כתובת</dt><dd style="margin: 0; font-weight: 700">{{ f.address }}</dd></div>
 <div><dt style="font-size: 13px; color: #3F4A55">טלפון</dt><dd style="margin: 0; font-weight: 700"><span dir="ltr">{{ phoneShown }}</span></dd></div>
 <div><dt style="font-size: 13px; color: #3F4A55">אימייל</dt><dd style="margin: 0; font-weight: 700">{{ f.email }}</dd></div>
@@ -531,6 +536,7 @@ html{-webkit-text-size-adjust:100%}
 <div><dt style="font-size: 13px; color: #3F4A55">מצב משפחתי</dt><dd style="margin: 0; font-weight: 700">{{ f.marital }}</dd></div>
 <div><dt style="font-size: 13px; color: #3F4A55">מספר ילדים</dt><dd style="margin: 0; font-weight: 700">{{ f.kids }}</dd></div>
 <div><dt style="font-size: 13px; color: #3F4A55">סכום מיועד להשקעה</dt><dd style="margin: 0; font-weight: 700"><span dir="ltr">{{ amountShown }}</span></dd></div>
+<div><dt style="font-size: 13px; color: #3F4A55">הייעוץ מיועד</dt><dd style="margin: 0; font-weight: 700">{{ forWhomShown }}</dd></div>
 </dl>
 
 <h3 style="margin: 0 0 12px; font-size: 17px; font-weight: 700; padding-bottom: 6px; border-bottom: 1px solid #C9D7E6">ליבון צרכי הלקוח</h3>
@@ -595,13 +601,12 @@ class Component extends DCLogic {
     super(props);
     this.state = {
       a: {},
-      f: { name: '', idNum: '', address: '', prefix: '', phoneNum: '', email: '', age: '', marital: '', kids: '', amount: '', otherGoal: '', notes: '' },
-      goals: [], gp: {}, approve: '', approvedFor: -1, alt: -1, altReason: '', pdfStatus: '', useTyped: false, typedSig: '', consent: false, agree: false, tried: false, done: false, sig: '', signedAt: '', signedDate: ''
+      f: { name: '', idNum: '', address: '', prefix: '', phoneNum: '', email: '', age: '', marital: '', kids: '', amount: '', org: '', otherGoal: '', notes: '' },
+      goals: [], gp: {}, forWhom: '', approve: '', approvedFor: -1, alt: -1, altReason: '', pdfStatus: '', useTyped: false, typedSig: '', consent: false, agree: false, tried: false, done: false, sig: '', signedAt: '', signedDate: ''
     };
   }
   validId(v) {
     var s = String(v || '').trim();
-    if (/^5\d{8}$/.test(s)) return true;
     if (!/^\d{5,9}$/.test(s)) return false;
     s = s.padStart(9, '0');
     var sum = 0;
@@ -804,18 +809,21 @@ class Component extends DCLogic {
     };
 
     var phoneShown = f.prefix && f.phoneNum ? f.prefix + '-' + f.phoneNum : '';
+    var forWhomShown = st.forWhom === 'org' ? 'עבור ' + (f.org.trim() || 'חברה, תאגיד או יישוב') : (st.forWhom === 'self' ? 'עבור הלקוח עצמו' : '');
     var phoneLen = 7;
     var amountShown = f.amount ? Number(f.amount).toLocaleString('en-US') + ' ש״ח' : 'לא צוין';
     var missing = [];
     var ageN = parseInt(f.age, 10);
     if (!f.name.trim()) missing.push('שם');
-    if (!this.validId(f.idNum)) missing.push('מספר זהות או ח״פ תקין');
+    if (!this.validId(f.idNum)) missing.push('מספר זהות תקין');
     if (!f.address.trim()) missing.push('כתובת');
     if (!f.prefix || f.phoneNum.length !== phoneLen) missing.push('טלפון (קידומת ו־7 ספרות)');
     var emailOk = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(f.email.trim());
     var emailBad = /[^\x20-\x7E]/.test(f.email) || (st.tried && !emailOk);
     if (!emailOk) missing.push('אימייל תקין באנגלית');
     if (!(ageN >= 18 && ageN <= 120)) missing.push('גיל (18 ומעלה)');
+    if (!st.forWhom) missing.push('עבור מי הייעוץ');
+    if (st.forWhom === 'org' && !f.org.trim()) missing.push('שם החברה או היישוב');
     var unanswered = Q.filter(function (q) { return st.a[q.id] === undefined; }).length;
     if (unanswered) missing.push(unanswered === 1 ? 'תשובה לשאלה אחת' : 'תשובות ל־' + unanswered + ' שאלות');
     if (st.goals.indexOf(4) >= 0 && !f.otherGoal.trim()) missing.push('פירוט המטרה האחרת');
@@ -894,7 +902,7 @@ class Component extends DCLogic {
     });
     var waText = 'שלום יוגב, חתמתי על הסכם הייעוץ באתר. ההסכם החתום מצורף כקובץ PDF. שם: ' + f.name.trim() + '. רמת סיכון שאושרה: ' + finalLevel.name + '. אשמח לתאם פגישת ייעוץ.';
     var mailBody = ['שלום יוגב,', '', 'חתמתי על הסכם הייעוץ באתר. ההסכם החתום מצורף כקובץ PDF.', '',
-      'שם הלקוח או התאגיד: ' + f.name.trim(), 'מספר זהות או ח״פ: ' + f.idNum, 'כתובת: ' + f.address.trim(), 'טלפון: ' + phoneShown,
+      'שם הלקוח: ' + f.name.trim(), 'מספר זהות: ' + f.idNum, 'הייעוץ מיועד: ' + forWhomShown, 'כתובת: ' + f.address.trim(), 'טלפון: ' + phoneShown,
       'אימייל: ' + f.email.trim(), 'גיל: ' + f.age, 'מצב משפחתי: ' + (f.marital || 'לא צוין'), 'מספר ילדים: ' + (f.kids || 'לא צוין'), 'סכום מיועד להשקעה: ' + amountShown,
       'רמת סיכון שנגזרה מהתשובות: ' + level.name, 'רמת סיכון שאושרה על ידי הלקוח: ' + finalLevel.name + (altValid ? ' (נימוק: ' + st.altReason.trim() + ')' : ''), 'נחתם: ' + st.signedAt, '', 'תשובות לשאלון:'].concat(answers.map(function (r) { return r.title + ' ' + r.answer; })).concat(f.notes.trim() ? ['', 'הערות: ' + f.notes.trim()] : []).join('\n');
 
@@ -906,9 +914,13 @@ class Component extends DCLogic {
       questions: questions,
       answers: answers,
       f: f,
+      forWhomShown: forWhomShown,
+      isOrg: st.forWhom === 'org',
+      forSelf: { pressed: st.forWhom === 'self' ? 'true' : 'false', style: st.forWhom === 'self' ? on : off, pick: function () { self.setState({ forWhom: 'self' }); } },
+      forOrg: { pressed: st.forWhom === 'org' ? 'true' : 'false', style: st.forWhom === 'org' ? on : off, pick: function () { self.setState({ forWhom: 'org' }); } },
       set: {
         name: setF('name'), idNum: setF('idNum', true), address: setF('address'), prefix: setF('prefix'), phoneNum: setF('phoneNum', true),
-        email: setF('email'), age: setF('age', true), marital: setF('marital'), kids: setF('kids', true), amount: setF('amount', true), notes: setF('notes')
+        email: setF('email'), age: setF('age', true), marital: setF('marital'), kids: setF('kids', true), amount: setF('amount', true), org: setF('org'), notes: setF('notes')
       },
       phoneShown: phoneShown,
       amountShown: amountShown,
