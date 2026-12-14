@@ -111,7 +111,7 @@ def page_handler(name, path):
                 record_visit(request, path)
             except Exception as e:  # המונה לעולם לא מפיל את האתר
                 print("stats error:", e, flush=True)
-        return FileResponse(PAGES / name, media_type="text/html; charset=utf-8")
+        return FileResponse(PAGES / name, media_type="text/html; charset=utf-8", headers={"Cache-Control": "no-cache"})  # הדפדפן בודק גרסה חדשה בכל כניסה
     return handler
 
 
