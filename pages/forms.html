@@ -755,7 +755,7 @@ class Component extends DCLogic {
       { id: 'exp', title: 'האם יש לך ניסיון בהשקעה בשוק ההון, כולל באמצעות יועץ השקעות?', opts: ['אין לי ניסיון', 'יש לי ניסיון מסוים', 'יש לי ניסיון רב'], score: [0, 0.5, 1] },
       { id: 'attitude', section: 'יחס לסיכון', title: 'איזה משפט מתאר אותך בצורה הטובה ביותר?', opts: ['הפסדים אפשריים מדאיגים אותי מאוד, ואני מעדיף/ה לא לקחת סיכונים', 'הפסדים מטרידים אותי, ולכן אעדיף השקעות עם תנודתיות נמוכה', 'אני מוכן/ה לקחת סיכונים, והפסדים אפשריים מטרידים אותי רק מעט', 'תנודות לא מפחידות אותי. לאורך זמן, שוק ההון מתגמל את מי שנשאר בו'], score: [0, 0.33, 0.67, 1] },
       { id: 'drop', title: 'התיק ירד ב־20% תוך כמה חודשים. מה תעשה?', opts: ['אמכור את הכל', 'אמכור חלק', 'אחכה', 'אנצל את הירידה ואשקיע עוד'], score: [0, 0.33, 0.67, 1] },
-      { id: 'equity', title: 'החשיפה לאפיק המנייתי מאפשרת להשיג תשואה גבוהה יותר לאורך זמן, במחיר של תנודתיות בטווח הקצר. מהו שיעור המניות המקסימלי שתהיה מוכן להיות חשוף אליו בתיק ההשקעות?', opts: ['עד 10%', 'עד 25%', 'עד 50%', 'עד 100%'], score: [0, 0.33, 0.67, 1] }
+      { id: 'equity', title: 'החשיפה לאפיק המנייתי מאפשרת להשיג תשואה גבוהה יותר לאורך זמן, במחיר של תנודתיות בטווח הקצר. מהו שיעור המניות המקסימלי שתהיה מוכן להיות חשוף אליו בתיק ההשקעות?', opts: ['עד 10%', 'עד 25%', 'עד 50%', 'עד 75%', 'עד 100%'], score: [0, 0.25, 0.5, 0.75, 1] }
     ];
     var base = 'display: block; width: 100%; min-height: 52px; padding: 12px 18px; text-align: right; border-radius: 12px; font-family: Arial, sans-serif; font-size: 17px; cursor: pointer; ';
     var on = base + 'border: 2px solid #1F3A5F; background: #1F3A5F; color: #FFFFFF; font-weight: 700';
@@ -840,20 +840,29 @@ class Component extends DCLogic {
     var note = '';
     var idx = 0;
     if (ready) {
-      var total = 0, count = 0;
-      Q.forEach(function (q) {
-        if (!q.score) return;
-        if (q.multi) {
-          var gs = st.goals.length > 1 ? st.goals.reduce(function (t, gi) { return t + q.score[gi] * (parseInt(st.gp[gi], 10) || 0) / 100; }, 0) : q.score[st.goals[0]];
-          total += gs;
-        } else total += q.score[st.a[q.id]];
-        count++;
-      });
-      total += ageN > 65 ? 0 : (ageN >= 50 ? 0.33 : (ageN >= 35 ? 0.67 : 1));
-      var avg = total / (count + 1);
-      idx = avg < 0.25 ? 0 : (avg < 0.45 ? 1 : (avg < 0.65 ? 2 : (avg < 0.82 ? 3 : 4)));
-      if (st.a.horizon === 0 && idx > 0) { idx = 0; note = 'מכיוון שתצטרך את כל הכסף בשנה הקרובה, רמת הסיכון הוגבלה ל״נמוך״, ללא קשר לשאר התשובות.'; }
-      else if (st.a.horizon === 1 && idx > 1) { idx = 1; note = 'טווח השקעה של עד שנתיים מגביל את רמת הסיכון ל״נמוך-בינוני״.'; }
+      // שיעור המניות המקסימלי קובע את רמת הבסיס: עד 10% נמוך ... עד 100% סיכון גבוה
+      var baseIdx = st.a.equity;
+      idx = baseIdx;
+      var levelName = function (i) { return '״' + LEVELS[i].name + '״'; };
+      // שאר התשובות במשקל נמוך: כל גורם מזיז דרגה אחת
+      var noExp = st.a.knowledge === 0 && st.a.exp === 0;
+      var fearful = st.a.attitude === 0 || st.a.drop === 0;
+      var strong = st.a.exp === 2 && st.a.knowledge >= 1 && st.a.attitude === 3 && st.a.drop === 3;
+      // כל גורם מוריד דרגה אחת; הגורמים מצטברים
+      var downs = [];
+      if (noExp && fearful) downs.push('אין לך ידע וניסיון בשוק ההון, ובנוסף ירידות מדאיגות אותך מאוד');
+      else if (noExp) downs.push('אין לך ידע וניסיון בשוק ההון');
+      else if (fearful) downs.push('ירידות בתיק מדאיגות אותך מאוד');
+      if (st.a.horizon === 0) downs.push('תצטרך את הכסף בשנה הקרובה');
+      if (ageN > 65) downs.push('גילך מעל 65');
+      var shift = (strong ? 1 : 0) - downs.length;
+      idx = Math.max(0, Math.min(4, baseIdx + shift));
+      if (idx !== baseIdx) {
+        var why = [];
+        if (downs.length) why.push('מכיוון ש' + downs.join(', וגם ') + ', הרמה הורדה ' + (downs.length === 1 ? 'בדרגה אחת' : 'ב־' + downs.length + ' דרגות'));
+        if (strong) why.push('מכיוון שיש לך ניסיון רב, תנודות לא מפחידות אותך ואתה מנצל ירידות כדי להשקיע עוד, הרמה הועלתה בדרגה אחת');
+        note = 'שיעור המניות שבחרת מתאים לרמה ' + levelName(baseIdx) + '. ' + why.join('. ') + '.';
+      }
       level = Object.assign({ num: idx + 1 }, LEVELS[idx]);
     }
     var approvedYes = st.approve === 'yes' && st.approvedFor === idx;
