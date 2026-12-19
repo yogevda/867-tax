@@ -54,6 +54,7 @@ ROUTES = {
     "/content": "content.html",
     "/ask": "ask.html",
     "/license": "license.html",
+    "/abroad": "abroad.html",
 }
 
 
@@ -66,7 +67,7 @@ except Exception:  # pragma: no cover
 STATS_KEY = os.environ.get("STATS_KEY", "")
 # רק טביעת אצבע של הסיסמה נשמרת בקוד, כך שאי אפשר לגלות אותה מהקוד עצמו
 STATS_KEY_HASH = os.environ.get("STATS_KEY_HASH", "6641fdb4245b4a060f5085b9584e27dc9f54dd9e64d0e9828502b5b2bbdcaaf0")
-PAGE_NAMES = {"/": "דף הבית", "/forms": "טפסים", "/content": "יצירת תוכן", "/ask": "שאלות", "/license": "רישיון"}
+PAGE_NAMES = {"/": "דף הבית", "/forms": "טפסים", "/content": "יצירת תוכן", "/ask": "שאלות", "/license": "רישיון", "/abroad": "ישראלים בחו״ל"}
 BOT_WORDS = ("bot", "crawl", "spider", "slurp", "preview", "facebookexternalhit", "whatsapp", "telegram", "headless",
              "python", "curl", "wget", "go-http", "render", "monitor", "uptime", "scan", "lighthouse")
 STATS = {"since": None, "total": 0, "pages": defaultdict(int), "days": defaultdict(int), "visitors": set(), "recent": deque(maxlen=200)}
