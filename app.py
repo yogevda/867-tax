@@ -227,6 +227,24 @@ for path, name in ROUTES.items():
     app.add_api_route(path, page_handler(name, path), methods=["GET", "HEAD"], include_in_schema=False)
 
 
+# ---------- מפת אתר וקובץ robots, כדי שגוגל ימצא ויסרוק את העמודים הציבוריים ----------
+SITE_URL = "https://867.co.il"
+SITEMAP_PATHS = ["/", "/abroad", "/license", "/content"]
+
+
+@app.get("/robots.txt", include_in_schema=False)
+async def robots_txt():
+    body = f"User-agent: *\nAllow: /\nDisallow: /stats\n\nSitemap: {SITE_URL}/sitemap.xml\n"
+    return HTMLResponse(body, media_type="text/plain; charset=utf-8")
+
+
+@app.get("/sitemap.xml", include_in_schema=False)
+async def sitemap_xml():
+    urls = "".join(f"<url><loc>{SITE_URL}{p}</loc></url>" for p in SITEMAP_PATHS)
+    body = f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>'
+    return HTMLResponse(body, media_type="application/xml; charset=utf-8")
+
+
 @app.get("/healthz", include_in_schema=False)
 async def healthz():
     return {"ok": True}
